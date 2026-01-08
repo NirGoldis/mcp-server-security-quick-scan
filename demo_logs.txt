@@ -1,0 +1,45 @@
+# =========================
+# AUTH / SSH BRUTE FORCE
+# =========================
+Jan 05 10:01:02 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51515 ssh2
+Jan 05 10:01:05 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51516 ssh2
+Jan 05 10:01:08 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51517 ssh2
+Jan 05 10:01:11 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51518 ssh2
+Jan 05 10:01:14 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51519 ssh2
+Jan 05 10:01:17 server sshd[111]: Failed password for invalid user admin from 203.0.113.10 port 51520 ssh2
+
+# =========================
+# PRIVILEGE ESCALATION (sudo)
+# =========================
+Jan 05 10:02:01 server sudo: pam_authenticate() failed for user=deploy
+Jan 05 10:02:05 server sudo: pam_authenticate() failed for user=deploy
+Jan 05 10:02:09 server sudo: pam_authenticate() failed for user=deploy
+
+# =========================
+# HTTP 401 / 403 BURST
+# =========================
+10.0.0.5 - - [05/Jan/2026:10:03:01 +0000] "GET /admin HTTP/1.1" 401 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:04 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:07 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:10 +0000] "GET /admin HTTP/1.1" 401 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:13 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:16 +0000] "GET /admin HTTP/1.1" 401 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:19 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:22 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:25 +0000] "GET /admin HTTP/1.1" 401 128 "-" "curl/8.0"
+10.0.0.5 - - [05/Jan/2026:10:03:28 +0000] "GET /admin HTTP/1.1" 403 128 "-" "curl/8.0"
+
+# =========================
+# SQL INJECTION / CMD INJECTION
+# =========================
+10.0.0.8 - - [05/Jan/2026:10:04:01 +0000] "GET /search?q=union+select+1,2 HTTP/1.1" 403 210 "-" "curl/8.0"
+10.0.0.8 - - [05/Jan/2026:10:04:04 +0000] "GET /login?user=admin'+or+1=1-- HTTP/1.1" 401 190 "-" "curl/8.0"
+10.0.0.9 - - [05/Jan/2026:10:04:07 +0000] "GET /ping;whoami HTTP/1.1" 200 64 "-" "curl/8.0"
+10.0.0.9 - - [05/Jan/2026:10:04:10 +0000] "GET /health && whoami HTTP/1.1" 200 64 "-" "curl/8.0"
+
+# =========================
+# SECRET / TOKEN LEAKAGE
+# =========================
+INFO user authenticated token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.abcd1234.efgh5678
+WARN detected api key usage AKIAIOSFODNN7EXAMPLE in request header
+INFO password reset requested for user=john.doe@example.com
